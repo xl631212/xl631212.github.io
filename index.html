@@ -2,572 +2,559 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Xuying Li</title>
-<meta name="description" content="Xuying Li: Ph.D. student in Artificial Intelligence at HKUST (Guangzhou) and visiting researcher at Stanford University, working on LLM safety, representation steering and world models.">
+<meta name="description" content="Xuying Li: Ph.D. student in Artificial Intelligence at HKUST and visiting researcher at Stanford University, working on LLM safety, representation steering and world models.">
 <meta property="og:title" content="Xuying Li">
 <meta property="og:description" content="LLM safety, representation steering and world models.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23b509ac'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EXL%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://xl631212.github.io/assets/photo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='7' y='8' width='50' height='50' rx='13' fill='%23b8b3ff'/%3E%3Crect x='3' y='3' width='50' height='50' rx='13' fill='white' stroke='%231d1a4a' stroke-width='5'/%3E%3Ctext x='28' y='37' font-family='Arial,sans-serif' font-style='italic' font-weight='900' font-size='22' fill='%231d1a4a' text-anchor='middle'%3EXL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-<script>
-  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #ffffff;
-  --text: #000000;
-  --text-2: #444a50;
-  --muted: #828282;
-  --line: #e8e8e8;
-  --card: #ffffff;
-  --card-shadow: 0 2px 6px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.06);
-  --fig-bg: #f3f2f0;
-  --ink: #2b2b2b;
-  --ink-2: #9a9a9a;
-  --accent: #b509ac;
-  --accent-soft: #f7e6f6;
-  --footer-bg: #1c1c1d;
-  --footer-text: #d0d0d0;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1c1c1d; --text: #e8e8e8; --text-2: #c2c6ca; --muted: #8f949a; --line: #333538;
-    --card: #232325; --card-shadow: 0 1px 3px rgba(0,0,0,.5); --fig-bg: #2b2b2e;
-    --ink: #d8d8d8; --ink-2: #77797d; --accent: #e07bd9; --accent-soft: #3a2338;
-    --footer-bg: #111112; --footer-text: #a8a8a8;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #1c1c1d; --text: #e8e8e8; --text-2: #c2c6ca; --muted: #8f949a; --line: #333538;
-  --card: #232325; --card-shadow: 0 1px 3px rgba(0,0,0,.5); --fig-bg: #2b2b2e;
-  --ink: #d8d8d8; --ink-2: #77797d; --accent: #e07bd9; --accent-soft: #3a2338;
-  --footer-bg: #111112; --footer-text: #a8a8a8;
+  --page: #ffffff;
+  --ink: #1d1a4a;
+  --mute: #8580b0;
+  --line: #dcdaf0;
+  --chip: #f4f3fc;
+  --pri: #8f8df7;
+  --soft: #b8b3ff;
+  --acc: #ff5fa8;
+  --track: #c9cbe0;
+  --display: italic 800 1em/1.1 "Avenir Next", "Nunito", -apple-system, "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; background: var(--page); scroll-behavior: smooth; }
 body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 300 17px/1.55 Roboto, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  margin: 0; color: var(--ink); background: var(--page); overflow-x: clip;
+  font: 500 16px/1.6 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-b, strong { font-weight: 500; }
-.container { max-width: 930px; margin: 0 auto; padding: 0 15px; }
+a { color: inherit; }
+:focus-visible { outline: 2.5px solid var(--acc); outline-offset: 3px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+.display { font: var(--display); letter-spacing: -.01em; }
+
+/* inline links */
+.prose a, .news a, .stop a {
+  text-decoration: underline; text-decoration-color: var(--soft);
+  text-decoration-thickness: 2.5px; text-underline-offset: 3px;
+}
+.prose a:hover, .news a:hover, .stop a:hover { text-decoration-color: var(--acc); }
+
+/* pills, as in the Sakuga gallery */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px;
+  border: 1.5px solid var(--line); border-radius: 999px; background: none;
+  font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.pill:hover { border-color: var(--ink); }
+.pill.sm { height: 28px; padding: 0 11px; font-size: 12.5px; }
+.pill svg { width: 14px; height: 14px; fill: currentColor; }
 
 /* nav */
-nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
-nav .container { display: flex; justify-content: flex-end; align-items: center; height: 58px; gap: 4px; }
-nav a.nav-link { color: var(--text); font-size: 17.5px; font-weight: 300; padding: 6px 8px; }
-nav a.nav-link:hover, nav a.nav-link.active { color: var(--accent); text-decoration: none; }
-.theme-toggle { background: none; border: 0; color: var(--text); cursor: pointer; padding: 6px 4px 6px 14px; line-height: 0; }
-.theme-toggle:hover { color: var(--accent); }
-.theme-toggle svg { width: 20px; height: 20px; }
+nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1.5px solid var(--line); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 10px; }
+nav .brand { font: var(--display); font-size: 19px; text-decoration: none; }
+nav .tabs-nav { display: flex; gap: 6px; }
+nav .tabs-nav a { height: 32px; }
+nav .tabs-nav a.active { border-color: var(--ink); background: var(--chip); }
 
-/* header */
-.post-header { padding-top: 52px; }
-.post-header h1 { font-size: 46px; font-weight: 300; line-height: 1.15; margin: 0 0 14px; }
-.post-header h1 b { font-weight: 700; }
-.desc { color: var(--text-2); margin: 0 0 6px; }
-.focus { font-weight: 500; margin: 12px 0 0; font-size: 17px; }
+/* hero */
+.hero { padding: 44px 0 8px; }
+.hero h1 { font: var(--display); font-size: 50px; margin: 0; letter-spacing: -.015em; }
+.lede { color: var(--mute); margin: 8px 0 0; font-size: 16px; }
+.lede a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--soft); }
+.lede a:hover { border-color: var(--acc); }
+.focus { margin: 12px 0 0; font-weight: 700; font-size: 16.5px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 22px; margin: 24px 0 0; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
 
 /* about */
-.about { display: flex; gap: 26px; margin-top: 22px; align-items: flex-start; }
-.about .bio { flex: 1; }
-.about .bio p { margin: 0 0 16px; }
-.squiggle { text-decoration: underline wavy var(--accent); text-decoration-thickness: 1.3px; text-underline-offset: 4px; }
-.profile { width: 270px; flex: none; text-align: center; }
-.profile .frame { background: var(--fig-bg); border-radius: 3px; box-shadow: var(--card-shadow); padding: 14px 10px; }
-.profile svg { width: 100%; height: auto; display: block; }
-.caption { font-style: italic; color: var(--muted); font-size: 15px; margin-top: 10px; }
-.caption span { display: block; font-style: normal; }
+.about { display: flex; gap: 40px; align-items: flex-start; margin-top: 34px; }
+.about .prose { flex: 1; min-width: 0; }
+.prose p { margin: 0 0 16px; }
+.squiggle { text-decoration: underline wavy var(--acc); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.portrait { flex: none; width: 250px; margin: 4px 8px 0 0; }
+.portrait img {
+  display: block; width: 100%; height: auto; border: 3.2px solid var(--ink); border-radius: 15px;
+  box-shadow: 6px 7px 0 var(--soft); background: #fff;
+}
+.portrait figcaption { margin-top: 14px; text-align: center; color: var(--mute); font-size: 13px; }
 
 /* sections */
-section { margin-top: 56px; scroll-margin-top: 70px; }
-section > h2 { font-size: 36px; font-weight: 300; margin: 0 0 18px; letter-spacing: -.01em; }
+section { margin-top: 64px; scroll-margin-top: 76px; }
+section > h2 { font: var(--display); font-size: 30px; margin: 0 0 6px; }
+section > .sub { color: var(--mute); margin: 0 0 20px; font-size: 14.5px; }
+
+/* cards, as in the gallery */
+.card { display: flex; flex-direction: column; min-width: 0; border: 1.5px solid var(--line); border-radius: 18px; background: #fff; }
+.card h3 { margin: 0; padding: 14px 16px 0; font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+.card h3 span { margin-left: 6px; color: var(--mute); font-weight: 500; }
+.card .how { margin: 4px 0 0; padding: 0 16px; color: var(--mute); font-size: 13.5px; line-height: 1.5; }
+.card .stage { flex: 1; display: grid; place-items: center; min-height: 190px; padding: 14px 12px; }
+.card .stage svg { width: 100%; max-width: 300px; height: auto; }
+.card .acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 14px; border-top: 1.5px solid var(--line); margin-top: auto; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.theme .how { font-size: 14.5px; color: #5c5890; padding-bottom: 14px; }
 
 /* news */
-.news { width: 100%; border-collapse: collapse; }
-.news th { text-align: left; vertical-align: top; font-weight: 500; width: 180px; padding: 6px 0 14px 4px; white-space: nowrap; font-size: 16px; }
-.news td { padding: 4px 0 14px; }
-
-/* idea cards */
-.ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.idea { border: 1px solid var(--line); border-radius: 4px; padding: 18px 18px 16px; background: var(--card); }
-.idea h3 { font-size: 18px; font-weight: 500; margin: 0 0 6px; line-height: 1.3; }
-.idea h3.hl { color: var(--accent); }
-.idea p { margin: 0 0 10px; font-size: 16px; color: var(--text-2); }
-.idea a.more { font-size: 15px; }
-
-/* project cards */
-.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-.project { background: var(--card); box-shadow: var(--card-shadow); border-radius: 2px; overflow: hidden; display: flex; flex-direction: column; }
-.project .fig { background: var(--fig-bg); aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
-.project .fig svg { width: 92%; height: auto; }
-.project .body { padding: 22px 20px 18px; }
-.project h3 { font-size: 19px; font-weight: 500; margin: 0 0 4px; line-height: 1.3; }
-.project h3 a { color: var(--text); }
-.project h3 a:hover { color: var(--accent); text-decoration: none; }
-.project .venue { color: var(--accent); font-size: 14px; font-weight: 400; margin: 0 0 8px; }
-.project p { margin: 0 0 10px; font-size: 15.5px; color: var(--muted); }
-.icons { display: flex; gap: 10px; }
-.icons a { line-height: 0; }
-.icons svg { width: 18px; height: 18px; fill: var(--accent); }
+.news { list-style: none; margin: 0; padding: 0; border: 1.5px solid var(--line); border-radius: 18px; }
+.news li { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 14px 18px; border-top: 1.5px solid var(--line); }
+.news li:first-child { border-top: 0; }
+.news time { align-self: start; justify-self: start; font-size: 12.5px; font-weight: 700; background: var(--chip); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
 
 /* svg illustration palette */
-.ln { stroke: var(--ink); fill: none; stroke-width: 1.4; }
-.ln2 { stroke: var(--ink-2); fill: none; stroke-width: 1.2; }
-.lnA { stroke: var(--accent); fill: none; stroke-width: 1.8; }
-.boxw { fill: var(--card); stroke: var(--ink); stroke-width: 1.3; }
-.boxg { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.1; }
-.fillA { fill: var(--accent); }
-.fillG { fill: var(--ink-2); }
-.dash { stroke-dasharray: 4 3; }
-.lbl { fill: var(--ink); font: 400 10px Roboto, Arial, sans-serif; }
-.lblG { fill: var(--ink-2); font: 400 9.5px Roboto, Arial, sans-serif; }
-.lblA { fill: var(--accent); font: 500 10px Roboto, Arial, sans-serif; }
+.i-ink { stroke: var(--ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.i-mute { stroke: var(--track); fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.i-acc { stroke: var(--acc); fill: none; stroke-width: 2; stroke-linecap: round; }
+.i-box { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.i-ghost { fill: #fff; stroke: var(--track); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.i-sh { fill: var(--soft); }
+.i-pri { fill: var(--pri); }
+.i-softf { fill: var(--soft); }
+.i-inkf { fill: var(--ink); }
+.i-accf { fill: var(--acc); }
+.i-dash { stroke-dasharray: 5 4; }
+.i-t { fill: var(--ink); font: italic 800 11px "Avenir Next", "Nunito", sans-serif; }
+.i-tm { fill: var(--mute); font: 600 9.5px -apple-system, "Segoe UI", system-ui, sans-serif; }
 
-/* publications */
-.filters { margin: -4px 0 6px; font-size: 15.5px; color: var(--muted); }
-.filters button { background: none; border: 0; padding: 2px 0; margin: 0 4px 0 0; font: inherit; color: var(--muted); cursor: pointer; }
-.filters button[aria-pressed="true"] { color: var(--accent); font-weight: 500; }
-.filters button:hover { color: var(--accent); }
-.filters .sep { margin: 0 6px 0 2px; color: var(--line); }
-h3.year { text-align: right; color: var(--muted); font-size: 32px; font-weight: 300; margin: 20px 0 4px; }
+/* publication controls */
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin: 6px 0 10px; }
+.tabs-scroll { max-width: 100%; overflow-x: auto; padding: 4px 10px 14px 2px; margin: -4px -10px -14px -2px; scrollbar-width: none; }
+.tabs-scroll::-webkit-scrollbar { display: none; }
+.first { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; }
+sakuga-toggle { margin: 0 6px 0 0; }
+sakuga-tooltip { margin-top: 0; }
+.first .what { margin-left: 4px; }
+
+/* publication list */
+h3.year { font: var(--display); font-size: 22px; color: var(--mute); margin: 26px 0 4px; }
 ol.bib { list-style: none; margin: 0; padding: 0; }
-ol.bib li { display: grid; grid-template-columns: 150px 1fr; gap: 0 18px; padding: 12px 0; }
-ol.bib li[hidden], h3.year[hidden], ol.bib[hidden] { display: none; }
-.abbr { padding-top: 3px; }
-.badge { display: inline-block; min-width: 92px; text-align: center; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; padding: 3px 8px; border-radius: 2px; }
-.badge.alt { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-.title { font-weight: 500; line-height: 1.4; }
-.author { font-size: 16px; color: var(--text-2); }
-.author em { font-style: normal; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--accent); }
-.periodical { font-size: 16px; font-style: italic; color: var(--text-2); }
-.links { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
-.links a { font-size: 12.5px; font-weight: 400; color: var(--text); border: 1px solid var(--text); border-radius: 3px; padding: 1px 9px; }
-.links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+ol.bib li { display: grid; grid-template-columns: 112px 1fr; gap: 0 18px; padding: 14px 0; border-top: 1.5px solid var(--line); }
+ol.bib li:first-child { border-top: 0; }
+ol.bib li[hidden], h3.year[hidden], ol.bib[hidden], .empty[hidden] { display: none; }
+.venue-chip { display: inline-block; min-width: 92px; text-align: center; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--ink); }
+.venue-chip.main { background: #fff; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--soft); padding: 2px 10px; }
+.title { font-weight: 700; line-height: 1.4; }
+.authors { color: var(--mute); font-size: 14.5px; margin-top: 2px; }
+.authors b { color: var(--ink); font-weight: 700; text-decoration: underline wavy var(--acc); text-decoration-thickness: 1.2px; text-underline-offset: 3px; }
+.where { color: #5c5890; font-size: 14px; font-style: italic; }
+.bib .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.empty { color: var(--mute); padding: 18px 0; }
 
 /* experience timeline */
-.timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; padding-top: 22px; }
-.timeline::before { content: ""; position: absolute; top: 6px; left: 0; right: 10px; height: 1px; background: var(--line); }
-.timeline::after { content: ""; position: absolute; top: 2px; right: 0; border: 4.5px solid transparent; border-left: 9px solid var(--line); }
+.timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; padding-top: 26px; }
+.timeline::before { content: ""; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: var(--track); border-radius: 2px; }
 .stop { position: relative; }
-.stop::before { content: ""; position: absolute; top: -21px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
-.org { display: flex; align-items: center; gap: 9px; font-weight: 500; line-height: 1.2; min-height: 44px; }
-.mono { width: 38px; height: 38px; flex: none; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12.5px; font-weight: 700; color: var(--accent); background: var(--card); }
-.when { color: var(--muted); margin: 6px 0 8px; font-size: 16px; }
+.stop::before { content: ""; position: absolute; top: -25px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--pri); border: 2.5px solid var(--ink); }
+.stop:last-child::before { background: var(--acc); }
+.org { display: flex; align-items: center; gap: 10px; font-weight: 700; line-height: 1.25; min-height: 46px; }
+.logos { display: flex; flex: none; }
+.logo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; display: grid; place-items: center; font: var(--display); font-size: 13px; }
+.logo + .logo { margin-left: -5px; }
+.logo img { height: 24px; width: auto; }
+.when { color: var(--mute); margin: 8px 0 8px; font-size: 13.5px; font-weight: 700; }
 .stop ul { margin: 0; padding: 0; list-style: none; }
-.stop li { position: relative; padding-left: 14px; margin-bottom: 8px; font-size: 15.5px; line-height: 1.45; }
-.stop li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.stop li { position: relative; padding-left: 15px; margin-bottom: 8px; font-size: 14.5px; line-height: 1.5; }
+.stop li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 2px; background: var(--soft); transform: rotate(45deg); }
 
-/* social */
-.social { text-align: center; margin: 64px 0 10px; }
-.social .row { display: flex; justify-content: center; gap: 26px; }
-.social .row a { color: var(--text); line-height: 0; }
-.social .row a:hover { color: var(--accent); }
-.social svg { width: 46px; height: 46px; fill: currentColor; }
-.social p { font-size: 15px; color: var(--text-2); margin: 16px 0 0; }
+/* contact + footer */
+.social { margin-top: 70px; text-align: center; }
+.social .row { display: flex; justify-content: center; gap: 14px; }
+.social .row a { width: 56px; height: 56px; display: grid; place-items: center; border: 2.5px solid var(--ink); border-radius: 15px; box-shadow: 4px 5px 0 var(--soft); transition: transform .15s, box-shadow .15s; }
+.social .row a:hover { transform: translate(-1px, -2px); box-shadow: 6px 7px 0 var(--soft); }
+.social .row a:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--soft); }
+.social svg { width: 26px; height: 26px; fill: var(--ink); }
+.social p { color: var(--mute); font-size: 14px; margin: 18px 0 0; }
+.social p a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--soft); }
+.note { margin: 56px 0 0; padding: 18px 0 40px; border-top: 1.5px solid var(--line); color: var(--mute); font-size: 13px; }
+.note a { color: var(--ink); }
+.toast-dock { position: fixed; left: 20px; bottom: 20px; z-index: 30; }
 
-footer { background: var(--footer-bg); color: var(--footer-text); text-align: center; font-size: 14px; padding: 14px 15px; margin-top: 50px; }
-footer a { color: #fff; }
+/* before the components load */
+sakuga-button:not(:defined) { display: inline-block; padding: 14px 30px; border: 3.2px solid var(--ink); border-radius: 15px; font: var(--display); font-size: 19px; box-shadow: 6px 7px 0 var(--soft); }
+sakuga-tabs:not(:defined), sakuga-tooltip:not(:defined), sakuga-toast:not(:defined) { visibility: hidden; }
+sakuga-toggle:not(:defined) { display: inline-block; width: 108px; height: 54px; }
 
-@media (max-width: 880px) {
-  .ideas, .projects { grid-template-columns: 1fr 1fr; }
-  .timeline { grid-template-columns: 1fr; padding-top: 0; padding-left: 26px; gap: 6px; }
-  .timeline::before { top: 6px; bottom: 0; left: 5px; right: auto; width: 1px; height: auto; }
-  .timeline::after { display: none; }
-  .stop::before { top: 14px; left: -26px; }
+@media (max-width: 900px) {
+  .grid3 { grid-template-columns: 1fr 1fr; }
+  .timeline { grid-template-columns: 1fr; padding-top: 0; padding-left: 30px; gap: 8px; }
+  .timeline::before { top: 6px; bottom: 6px; left: 7px; right: auto; width: 2px; height: auto; }
+  .stop::before { top: 15px; left: -30px; }
 }
 @media (max-width: 640px) {
-  body { font-size: 16.5px; }
-  nav .container { justify-content: space-between; gap: 0; }
-  nav a.nav-link { font-size: 15.5px; padding: 6px 4px; }
-  .theme-toggle { padding-left: 6px; }
-  .post-header { padding-top: 34px; }
-  .post-header h1 { font-size: 38px; }
-  .about { flex-direction: column-reverse; }
-  .profile { width: 100%; max-width: 280px; margin: 0 auto; }
-  .ideas, .projects { grid-template-columns: 1fr; }
-  section > h2 { font-size: 30px; }
-  .news th { width: 92px; white-space: normal; padding-right: 10px; }
-  ol.bib li { grid-template-columns: 1fr; gap: 6px; }
-  h3.year { text-align: left; font-size: 26px; }
-  .social .row { gap: 18px; }
-  .social svg { width: 38px; height: 38px; }
+  nav .brand { display: none; }
+  nav .wrap { justify-content: center; }
+  nav .tabs-nav { gap: 4px; }
+  nav .tabs-nav a { padding: 0 10px; }
+  .hero { padding-top: 30px; }
+  .hero h1 { font-size: 40px; }
+  .about { flex-direction: column-reverse; gap: 26px; }
+  .portrait { width: 200px; margin: 0 auto; }
+  .grid3 { grid-template-columns: 1fr; }
+  .news li { grid-template-columns: 1fr; gap: 6px; }
+  ol.bib li { grid-template-columns: 1fr; gap: 8px; }
+  section > h2 { font-size: 26px; }
+  sakuga-tabs::part(tab) { padding: 9px 10px; font-size: 13.5px; }
+  .social .row { gap: 10px; }
+  .social .row a { width: 50px; height: 50px; }
 }
 </style>
 </head>
 <body>
 
 <nav aria-label="Sections">
-  <div class="container">
-    <a class="nav-link active" href="#top">about</a>
-    <a class="nav-link" href="#news">news</a>
-    <a class="nav-link" href="#publications">publications</a>
-    <a class="nav-link" href="#experience">experience</a>
-    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-    </button>
+  <div class="wrap">
+    <a class="brand" href="#top">Xuying Li</a>
+    <div class="tabs-nav">
+      <a class="pill active" href="#top">About</a>
+      <a class="pill" href="#news">News</a>
+      <a class="pill" href="#publications">Papers</a>
+      <a class="pill" href="#experience">Experience</a>
+    </div>
   </div>
 </nav>
 
-<main class="container" id="top">
-  <header class="post-header">
-    <h1><b>Xuying</b> Li</h1>
-    <p class="desc">Ph.D. student in Artificial Intelligence, HKUST (Guangzhou) &nbsp;·&nbsp; Visiting Researcher, Stanford University</p>
+<main class="wrap" id="top">
+  <header class="hero">
+    <h1>Xuying Li</h1>
+    <p class="lede">Ph.D. student in Artificial Intelligence, HKUST &nbsp;·&nbsp; Visiting Researcher, Stanford University</p>
+    <p class="lede"><a href="mailto:xuyingli.kepler@gmail.com">xuyingli.kepler@gmail.com</a></p>
     <p class="focus">LLM safety, representation steering &amp; world models</p>
+    <div class="cta">
+      <sakuga-button id="email-btn">Email me</sakuga-button>
+      <sakuga-button id="scholar-btn" variant="secondary">Google Scholar</sakuga-button>
+    </div>
+    <p class="links">
+      <a class="pill" href="https://github.com/xl631212">GitHub <span aria-hidden="true">&#8599;</span></a>
+      <a class="pill" href="https://www.linkedin.com/in/xuying-li-a40a23127/">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      <a class="pill" href="https://huggingface.co/xuyingliKepler">Hugging Face <span aria-hidden="true">&#8599;</span></a>
+    </p>
   </header>
 
   <div class="about">
-    <div class="bio">
+    <div class="prose">
       <p>I study how to tell whether a large model is behaving the way we need, and how to correct it when it is not. For language models I work on safety: <span class="squiggle">red-teaming</span> that adapts to the defense, runtime <span class="squiggle">guardrails</span>, and <span class="squiggle">steering</span> a model through its internal representations, for example with <a href="https://arxiv.org/abs/2606.10487">hidden-state probes that stop a harmful output early</a> and <a href="https://arxiv.org/abs/2509.19839">latent steering for robust refusal</a>. For vision I study <span class="squiggle">world models</span>: whether a video model reproduces how often physical outcomes happen, and how action-conditioned predictive models can support planning.</p>
-      <p>I came to research through industry. Over six years I built non-contact physiological monitoring at DawnLight, production models at Ant Group, LLM fine-tuning and vision-language adaptation at Moqi, and, at HydroX AI, automated red-teaming and runtime-guardrail research, with probes and latent steering running inside SGLang and vLLM. I am now a Ph.D. student in Artificial Intelligence at HKUST (Guangzhou), advised by Prof. Lionel M. Ni and Prof. Kaishun Wu, and a visiting researcher at Stanford University.</p>
+      <p>I came to research through industry. Over six years I built non-contact physiological monitoring at DawnLight, production models at Ant Group, LLM fine-tuning and vision-language adaptation at Moqi, and, at HydroX AI, automated red-teaming and runtime-guardrail research, with probes and latent steering running inside SGLang and vLLM. I am now a Ph.D. student in Artificial Intelligence at HKUST, advised by Prof. Lionel M. Ni and Prof. Kaishun Wu, and a visiting researcher at Stanford University.</p>
     </div>
-    <figure class="profile" style="margin:0">
-      <div class="frame">
-        <svg viewBox="0 0 250 270" role="img" aria-label="Illustration: a probe reads a model's hidden layer and steers the output to pass, steer or block">
-          <text class="lblG" x="125" y="18" text-anchor="middle">output</text>
-          <path class="ln2" d="M125 24v14"/>
-          <rect class="boxw" x="60" y="40" width="130" height="24" rx="5"/>
-          <rect class="boxw" x="60" y="74" width="130" height="24" rx="5"/>
-          <rect class="boxw" x="60" y="108" width="130" height="24" rx="5" style="stroke:var(--accent);stroke-width:1.8"/>
-          <rect class="boxw" x="60" y="142" width="130" height="24" rx="5"/>
-          <rect class="boxw" x="60" y="176" width="130" height="24" rx="5"/>
-          <text class="lblG" x="125" y="56" text-anchor="middle">layer L</text>
-          <text class="lblA" x="125" y="124" text-anchor="middle">hidden state</text>
-          <text class="lblG" x="125" y="192" text-anchor="middle">layer 1</text>
-          <path class="ln2" d="M125 202v14"/>
-          <text class="lblG" x="125" y="228" text-anchor="middle">prompt</text>
-          <circle class="lnA" cx="218" cy="120" r="13"/>
-          <path class="lnA" d="M227 129l9 9"/>
-          <path class="lnA" d="M190 120h15"/>
-          <text class="lblA" x="218" y="160" text-anchor="middle">probe</text>
-          <path class="lnA dash" d="M32 120h26"/>
-          <path class="fillA" d="M58 120l-7-4v8z"/>
-          <text class="lblA" x="30" y="108" text-anchor="middle">steer</text>
-          <g transform="translate(37 248)">
-            <rect class="boxg" x="0" y="0" width="52" height="18" rx="9"/><text class="lblG" x="26" y="12.5" text-anchor="middle">pass</text>
-            <rect x="62" y="0" width="52" height="18" rx="9" style="fill:var(--accent-soft);stroke:var(--accent)"/><text class="lblA" x="88" y="12.5" text-anchor="middle">steer</text>
-            <rect class="boxg" x="124" y="0" width="52" height="18" rx="9"/><text class="lblG" x="150" y="12.5" text-anchor="middle">block</text>
-          </g>
-        </svg>
-      </div>
-      <figcaption class="caption">read the hidden states, then steer.<span>HKUST (GZ) · Stanford</span></figcaption>
+    <figure class="portrait" style="margin-bottom:0">
+      <img src="assets/photo.jpg" width="560" height="720" alt="Portrait of Xuying Li">
+      <figcaption>HKUST · Stanford</figcaption>
     </figure>
   </div>
 
   <section id="news">
-    <h2>news</h2>
-    <table class="news">
-      <tr><th>Jun 2026</th><td>Two new preprints: <a href="https://arxiv.org/abs/2606.10487">Stop Early, Spend Less</a>, which uses hidden-state probes to moderate LLM outputs while they stream, and <a href="https://arxiv.org/abs/2606.25657">Steering Vision-Language Models with Joint Sparse Autoencoders</a>.</td></tr>
-      <tr><th>Apr 2026</th><td>Our patent on evaluating AI models, <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:_FxGoFyzp5QC">WO2026072881A1</a>, was published.</td></tr>
-      <tr><th>Jan 2026</th><td>I started my Ph.D. in Artificial Intelligence at HKUST (Guangzhou) with Prof. Lionel M. Ni and Prof. Kaishun Wu, and joined Stanford University as a visiting researcher working on world models.</td></tr>
-      <tr><th>Oct 2025</th><td><a href="https://arxiv.org/abs/2510.22132">Controllable Mathematical Reasoning via Self-Optimizing Thought Vectors</a> appears at NeurIPS 2025.</td></tr>
-      <tr><th>Sep 2025</th><td><a href="https://arxiv.org/abs/2509.19839">LatentGuard</a> appears at the NeurIPS 2025 Workshop on Regulatable ML.</td></tr>
-    </table>
+    <h2>News</h2>
+    <ul class="news">
+      <li><time datetime="2026-06">Jun 2026</time><div>Two new preprints: <a href="https://arxiv.org/abs/2606.10487">Stop Early, Spend Less</a>, which uses hidden-state probes to moderate LLM outputs while they stream, and <a href="https://arxiv.org/abs/2606.25657">Steering Vision-Language Models with Joint Sparse Autoencoders</a>.</div></li>
+      <li><time datetime="2026-04">Apr 2026</time><div>Our patent on evaluating AI models, <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:_FxGoFyzp5QC">WO2026072881A1</a>, was published.</div></li>
+      <li><time datetime="2026-01">Jan 2026</time><div>I started my Ph.D. in Artificial Intelligence at HKUST with Prof. Lionel M. Ni and Prof. Kaishun Wu, and joined Stanford University as a visiting researcher working on world models.</div></li>
+      <li><time datetime="2025-10">Oct 2025</time><div><a href="https://arxiv.org/abs/2510.22132">Controllable Mathematical Reasoning via Self-Optimizing Thought Vectors</a> appears at NeurIPS 2025.</div></li>
+      <li><time datetime="2025-09">Sep 2025</time><div><a href="https://arxiv.org/abs/2509.19839">LatentGuard</a> appears at the NeurIPS 2025 Workshop on Regulatable ML.</div></li>
+    </ul>
   </section>
 
   <section id="themes">
-    <h2>research themes</h2>
-    <div class="ideas">
-      <div class="idea">
-        <h3 class="hl">Steering a model from the inside</h3>
-        <p>Probes and sparse autoencoders read what a model is about to do; latent steering changes it while it runs, without retraining.</p>
-        <a class="more" href="#publications" data-goto="steering">+ related papers</a>
+    <h2>Research themes</h2>
+    <p class="sub">The questions I keep returning to.</p>
+    <div class="grid3">
+      <div class="card theme">
+        <h3>Steering a model from the inside</h3>
+        <p class="how">Probes and sparse autoencoders read what a model is about to do; latent steering changes it while it runs, without retraining.</p>
+        <div class="acts"><a class="pill sm" href="#publications" data-goto="steering">Related papers</a></div>
       </div>
-      <div class="idea">
+      <div class="card theme">
         <h3>Red-teaming that adapts</h3>
-        <p>Safety measured against fixed attacks overstates robustness. Attacks that adapt to the defense show how deep alignment really goes.</p>
-        <a class="more" href="#publications" data-goto="safety">+ related papers</a>
+        <p class="how">Safety measured against fixed attacks overstates robustness. Attacks that adapt to the defense show how deep alignment really goes.</p>
+        <div class="acts"><a class="pill sm" href="#publications" data-goto="safety">Related papers</a></div>
       </div>
-      <div class="idea">
+      <div class="card theme">
         <h3>Simulators that get the odds right</h3>
-        <p>A world model is useful for planning only if it predicts not just what can happen, but how often it happens.</p>
-        <a class="more" href="#experience">+ current work at Stanford</a>
+        <p class="how">A world model is useful for planning only if it predicts not just what can happen, but how often it happens.</p>
+        <div class="acts"><a class="pill sm" href="#experience">Current work at Stanford</a></div>
       </div>
     </div>
   </section>
 
   <section id="selected">
-    <h2>selected publications</h2>
-    <div class="projects">
-      <article class="project">
-        <div class="fig">
-          <svg viewBox="0 0 300 180" role="img" aria-label="Illustration: a thought vector is added to a middle layer and optimized from the model's own output">
-            <rect class="boxw" x="40" y="38" width="96" height="20" rx="4"/>
-            <rect class="boxw" x="40" y="66" width="96" height="20" rx="4"/>
-            <rect class="boxw" x="40" y="94" width="96" height="20" rx="4" style="stroke:var(--accent);stroke-width:1.8"/>
-            <rect class="boxw" x="40" y="122" width="96" height="20" rx="4"/>
-            <path class="ln2" d="M88 150v-6M88 36v-6"/>
-            <text class="lblG" x="88" y="162" text-anchor="middle">question</text>
-            <path class="ln" d="M58 18h60"/><path class="ln" d="M58 25h44"/>
-            <text class="lblG" x="88" y="10" text-anchor="middle">reasoning steps</text>
-            <g transform="translate(196 96)">
-              <rect class="fillA" x="0" y="0" width="12" height="16" rx="2"/>
-              <rect class="fillA" x="15" y="0" width="12" height="16" rx="2" opacity=".75"/>
-              <rect class="fillA" x="30" y="0" width="12" height="16" rx="2" opacity=".5"/>
-              <rect class="fillA" x="45" y="0" width="12" height="16" rx="2" opacity=".3"/>
+    <h2>Selected papers</h2>
+    <p class="sub">One sole-author, one first-author, one recent.</p>
+    <div class="grid3">
+      <article class="card">
+        <h3>Controllable Mathematical Reasoning via Self-Optimizing Thought Vectors<span>NeurIPS 2025</span></h3>
+        <p class="how">Controls an LLM's reasoning with learned thought vectors, an intervention on its internal representations.</p>
+        <div class="stage">
+          <svg viewBox="0 0 300 180" role="img" aria-label="A thought vector is added to a middle layer and tuned from the model's own output">
+            <text class="i-tm" x="92" y="13" text-anchor="middle">reasoning steps</text>
+            <path class="i-ink" d="M62 22h60M62 30h42"/>
+            <rect class="i-box" x="44" y="44" width="96" height="20" rx="6"/>
+            <rect class="i-box" x="44" y="72" width="96" height="20" rx="6"/>
+            <rect class="i-sh" x="48" y="104" width="96" height="20" rx="6"/>
+            <rect class="i-box" x="44" y="100" width="96" height="20" rx="6"/>
+            <rect class="i-box" x="44" y="128" width="96" height="20" rx="6"/>
+            <path class="i-mute" d="M92 156v8M92 42v-6"/>
+            <text class="i-tm" x="92" y="176" text-anchor="middle">question</text>
+            <circle class="i-ink" cx="166" cy="110" r="9"/><path class="i-ink" d="M161 110h10M166 105v10"/>
+            <path class="i-ink" d="M157 110h-15M196 110h-21"/>
+            <g transform="translate(198 101)">
+              <rect class="i-sh" x="3" y="3" width="66" height="18" rx="5"/>
+              <rect x="0" y="0" width="66" height="18" rx="5" fill="#fff" stroke="#1d1a4a" stroke-width="2"/>
+              <rect class="i-pri" x="5" y="4" width="12" height="10" rx="2"/><rect class="i-pri" x="20" y="4" width="12" height="10" rx="2" opacity=".75"/>
+              <rect class="i-pri" x="35" y="4" width="12" height="10" rx="2" opacity=".5"/><rect class="i-pri" x="50" y="4" width="11" height="10" rx="2" opacity=".3"/>
             </g>
-            <text class="lblA" x="225" y="128" text-anchor="middle">thought vector</text>
-            <circle class="lnA" cx="166" cy="104" r="8"/><path class="lnA" d="M162 104h8M166 100v8"/>
-            <path class="lnA" d="M194 104h-20M158 104h-20"/>
-            <path class="lnA dash" d="M126 21C200 21 228 48 225 90"/>
-            <path class="fillA" d="M225 92l-4-8h8z"/>
-            <text class="lblA" x="234" y="52">self-</text><text class="lblA" x="234" y="64">optimize</text>
+            <text class="i-t" x="231" y="140" text-anchor="middle">thought vector</text>
+            <path class="i-acc i-dash" d="M128 26C196 26 232 52 231 94"/>
+            <path class="i-accf" d="M231 97l-5-9h10z"/>
+            <text class="i-t" x="238" y="50" style="fill:var(--acc)">self-</text><text class="i-t" x="238" y="63" style="fill:var(--acc)">optimize</text>
           </svg>
         </div>
-        <div class="body">
-          <h3><a href="https://arxiv.org/abs/2510.22132">Controllable Mathematical Reasoning via Self-Optimizing Thought Vectors</a></h3>
-          <div class="venue">NeurIPS 2025 · sole author</div>
-          <p>Controls an LLM's reasoning with learned thought vectors, an intervention on its internal representations.</p>
-          <div class="icons"><a href="https://arxiv.org/pdf/2510.22132" aria-label="PDF"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5L13 3.5zM8 12v1.6h8V12H8zm0 3.2v1.6h8v-1.6H8zm0 3.2V20h5v-1.6H8z"/></svg></a></div>
-        </div>
+        <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2510.22132">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2510.22132">PDF</a></div>
       </article>
 
-      <article class="project">
-        <div class="fig">
-          <svg viewBox="0 0 300 180" role="img" aria-label="Illustration: a group of sampled responses is scored by several rewards and combined into one policy update">
-            <rect class="boxw" x="18" y="76" width="50" height="26" rx="4"/>
-            <text class="lbl" x="43" y="93" text-anchor="middle">prompt</text>
-            <path class="ln2" d="M68 89l22-44M68 89l22-15M68 89l22 15M68 89l22 44"/>
-            <g>
-              <rect class="boxg" x="92" y="34" width="42" height="20" rx="3"/>
-              <rect class="boxg" x="92" y="64" width="42" height="20" rx="3"/>
-              <rect class="boxg" x="92" y="94" width="42" height="20" rx="3"/>
-              <rect class="boxg" x="92" y="124" width="42" height="20" rx="3"/>
-              <path class="ln2" d="M99 41h28M99 47h20M99 71h28M99 77h16M99 101h28M99 107h22M99 131h28M99 137h12"/>
+      <article class="card">
+        <h3>Optimizing Safe and Aligned Language Generation: A Multi-Objective GRPO Approach<span>ICLR 2025</span></h3>
+        <p class="how">Trains a language model for safety and alignment together, using group relative policy optimization over several objectives.</p>
+        <div class="stage">
+          <svg viewBox="0 0 300 180" role="img" aria-label="A group of sampled responses is scored by several rewards and combined into one policy update">
+            <rect class="i-box" x="12" y="76" width="54" height="26" rx="6"/>
+            <text class="i-t" x="39" y="93" text-anchor="middle">prompt</text>
+            <path class="i-mute" d="M66 89l22-46M66 89l22-16M66 89l22 14M66 89l22 44"/>
+            <rect class="i-box" x="90" y="33" width="44" height="20" rx="5"/><rect class="i-box" x="90" y="63" width="44" height="20" rx="5"/>
+            <rect class="i-box" x="90" y="93" width="44" height="20" rx="5"/><rect class="i-box" x="90" y="123" width="44" height="20" rx="5"/>
+            <path class="i-mute" d="M97 40h28M97 46h18M97 70h28M97 76h14M97 100h28M97 106h20M97 130h28M97 136h10"/>
+            <g transform="translate(144 0)">
+              <rect class="i-inkf" x="0" y="39" width="7" height="14" rx="1"/><rect class="i-pri" x="10" y="43" width="7" height="10" rx="1"/><rect class="i-accf" x="20" y="46" width="7" height="7" rx="1"/>
+              <rect class="i-inkf" x="0" y="73" width="7" height="10" rx="1"/><rect class="i-pri" x="10" y="67" width="7" height="16" rx="1"/><rect class="i-accf" x="20" y="72" width="7" height="11" rx="1"/>
+              <rect class="i-inkf" x="0" y="99" width="7" height="14" rx="1"/><rect class="i-pri" x="10" y="107" width="7" height="6" rx="1"/><rect class="i-accf" x="20" y="100" width="7" height="13" rx="1"/>
+              <rect class="i-inkf" x="0" y="133" width="7" height="10" rx="1"/><rect class="i-pri" x="10" y="129" width="7" height="14" rx="1"/><rect class="i-accf" x="20" y="136" width="7" height="7" rx="1"/>
             </g>
-            <g transform="translate(146 0)">
-              <rect class="fillG" x="0" y="40" width="7" height="14"/><rect class="fillA" x="10" y="44" width="7" height="10"/><rect class="fillG" x="20" y="46" width="7" height="8" opacity=".6"/>
-              <rect class="fillG" x="0" y="74" width="7" height="10"/><rect class="fillA" x="10" y="68" width="7" height="16"/><rect class="fillG" x="20" y="72" width="7" height="12" opacity=".6"/>
-              <rect class="fillG" x="0" y="100" width="7" height="14"/><rect class="fillA" x="10" y="108" width="7" height="6"/><rect class="fillG" x="20" y="101" width="7" height="13" opacity=".6"/>
-              <rect class="fillG" x="0" y="134" width="7" height="10"/><rect class="fillA" x="10" y="130" width="7" height="14"/><rect class="fillG" x="20" y="136" width="7" height="8" opacity=".6"/>
-            </g>
-            <text class="lblG" x="160" y="26" text-anchor="middle">several rewards</text>
-            <text class="lblG" x="113" y="162" text-anchor="middle">group of samples</text>
-            <path class="lnA" d="M182 89h40"/><path class="fillA" d="M222 89l-8-4.5v9z"/>
-            <text class="lblA" x="202" y="70" text-anchor="middle">group</text>
-            <text class="lblA" x="202" y="81" text-anchor="middle">relative</text>
-            <rect x="228" y="74" width="56" height="30" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
-            <text class="lblA" x="256" y="93" text-anchor="middle">policy</text>
+            <text class="i-tm" x="158" y="24" text-anchor="middle">several rewards</text>
+            <text class="i-tm" x="112" y="162" text-anchor="middle">group of samples</text>
+            <path class="i-ink" d="M180 89h38"/><path class="i-inkf" d="M222 89l-9-5v10z"/>
+            <text class="i-tm" x="199" y="72" text-anchor="middle">group</text><text class="i-tm" x="199" y="82" text-anchor="middle">relative</text>
+            <rect class="i-sh" x="232" y="78" width="58" height="30" rx="7"/>
+            <rect class="i-box" x="228" y="74" width="58" height="30" rx="7"/>
+            <text class="i-t" x="257" y="93" text-anchor="middle">policy</text>
           </svg>
         </div>
-        <div class="body">
-          <h3><a href="https://arxiv.org/abs/2503.21819">Optimizing Safe and Aligned Language Generation: A Multi-Objective GRPO Approach</a></h3>
-          <div class="venue">ICLR 2025 · first author</div>
-          <p>Trains a language model for safety and alignment together, using group relative policy optimization over several objectives.</p>
-          <div class="icons"><a href="https://arxiv.org/pdf/2503.21819" aria-label="PDF"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5L13 3.5zM8 12v1.6h8V12H8zm0 3.2v1.6h8v-1.6H8zm0 3.2V20h5v-1.6H8z"/></svg></a></div>
-        </div>
+        <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2503.21819">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2503.21819">PDF</a></div>
       </article>
 
-      <article class="project">
-        <div class="fig">
-          <svg viewBox="0 0 300 180" role="img" aria-label="Illustration: a probe score rises over streamed tokens, crosses a threshold, and generation stops early">
-            <path class="ln2" d="M28 30v108h252"/>
-            <text class="lblG" x="20" y="84" text-anchor="middle" transform="rotate(-90 20 84)">probe score</text>
-            <path class="ln2 dash" d="M28 70h252"/>
-            <text class="lblG" x="276" y="64" text-anchor="end">threshold</text>
-            <polyline class="lnA" points="40,128 56,126 72,129 88,122 104,118 120,108 136,96 152,82 168,68"/>
-            <circle class="fillA" cx="166" cy="70" r="4"/>
-            <path class="lnA" d="M170 60v84"/>
-            <text class="lblA" x="176" y="56">stop</text>
+      <article class="card">
+        <h3>Stop Early, Spend Less: Hidden-State Probes for Streaming Moderation<span>2026</span></h3>
+        <p class="how">Probes on hidden states flag a harmful output while it is still streaming, so moderation can stop generation early.</p>
+        <div class="stage">
+          <svg viewBox="0 0 300 180" role="img" aria-label="A probe score rises over streamed tokens, crosses a threshold, and generation stops early">
+            <path class="i-mute" d="M30 28v108h254"/>
+            <text class="i-tm" x="20" y="84" text-anchor="middle" transform="rotate(-90 20 84)">probe score</text>
+            <path class="i-acc i-dash" d="M30 68h254" style="stroke-width:1.6"/>
+            <text class="i-tm" x="282" y="61" text-anchor="end">threshold</text>
+            <polyline class="i-ink" points="42,126 58,124 74,127 90,120 106,116 122,106 138,94 154,81 168,68"/>
+            <circle class="i-accf" cx="168" cy="68" r="5"/>
+            <path class="i-ink" d="M174 52v90" style="stroke-width:2.5"/>
+            <text class="i-t" x="180" y="50" style="fill:var(--acc)">stop!</text>
             <g>
-              <rect class="boxw" x="34" y="146" width="12" height="12" rx="2"/><rect class="boxw" x="50" y="146" width="12" height="12" rx="2"/>
-              <rect class="boxw" x="66" y="146" width="12" height="12" rx="2"/><rect class="boxw" x="82" y="146" width="12" height="12" rx="2"/>
-              <rect class="boxw" x="98" y="146" width="12" height="12" rx="2"/><rect class="boxw" x="114" y="146" width="12" height="12" rx="2"/>
-              <rect class="boxw" x="130" y="146" width="12" height="12" rx="2"/><rect class="boxw" x="146" y="146" width="12" height="12" rx="2"/>
-              <rect class="boxg dash" x="178" y="146" width="12" height="12" rx="2"/><rect class="boxg dash" x="194" y="146" width="12" height="12" rx="2"/>
-              <rect class="boxg dash" x="210" y="146" width="12" height="12" rx="2"/><rect class="boxg dash" x="226" y="146" width="12" height="12" rx="2"/>
-              <rect class="boxg dash" x="242" y="146" width="12" height="12" rx="2"/><rect class="boxg dash" x="258" y="146" width="12" height="12" rx="2"/>
+              <rect class="i-box" x="36" y="146" width="12" height="12" rx="3"/><rect class="i-box" x="52" y="146" width="12" height="12" rx="3"/>
+              <rect class="i-box" x="68" y="146" width="12" height="12" rx="3"/><rect class="i-box" x="84" y="146" width="12" height="12" rx="3"/>
+              <rect class="i-box" x="100" y="146" width="12" height="12" rx="3"/><rect class="i-box" x="116" y="146" width="12" height="12" rx="3"/>
+              <rect class="i-box" x="132" y="146" width="12" height="12" rx="3"/><rect class="i-box" x="148" y="146" width="12" height="12" rx="3"/>
+              <rect class="i-ghost" x="184" y="146" width="12" height="12" rx="3"/><rect class="i-ghost" x="200" y="146" width="12" height="12" rx="3"/>
+              <rect class="i-ghost" x="216" y="146" width="12" height="12" rx="3"/><rect class="i-ghost" x="232" y="146" width="12" height="12" rx="3"/>
+              <rect class="i-ghost" x="248" y="146" width="12" height="12" rx="3"/><rect class="i-ghost" x="264" y="146" width="12" height="12" rx="3"/>
             </g>
-            <text class="lblG" x="96" y="174" text-anchor="middle">streamed tokens</text>
-            <text class="lblG" x="224" y="174" text-anchor="middle">never generated</text>
+            <text class="i-tm" x="98" y="175" text-anchor="middle">streamed tokens</text>
+            <text class="i-tm" x="230" y="175" text-anchor="middle">never generated</text>
           </svg>
         </div>
-        <div class="body">
-          <h3><a href="https://arxiv.org/abs/2606.10487">Stop Early, Spend Less: Hidden-State Probes for Streaming Moderation</a></h3>
-          <div class="venue">Technical report, 2026</div>
-          <p>Probes on hidden states flag a harmful output while it is still streaming, so moderation can stop generation early.</p>
-          <div class="icons"><a href="https://arxiv.org/pdf/2606.10487" aria-label="PDF"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5L13 3.5zM8 12v1.6h8V12H8zm0 3.2v1.6h8v-1.6H8zm0 3.2V20h5v-1.6H8z"/></svg></a></div>
-        </div>
+        <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2606.10487">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2606.10487">PDF</a></div>
       </article>
     </div>
   </section>
 
   <section id="publications">
-    <h2>publications</h2>
-    <div class="filters" role="group" aria-label="Filter publications by topic">
-      <button type="button" data-filter="all" aria-pressed="true">all</button><span class="sep">/</span>
-      <button type="button" data-filter="safety" aria-pressed="false">safety</button><span class="sep">/</span>
-      <button type="button" data-filter="steering" aria-pressed="false">steering &amp; interpretability</button><span class="sep">/</span>
-      <button type="button" data-filter="reasoning" aria-pressed="false">reasoning</button><span class="sep">/</span>
-      <button type="button" data-filter="vision" aria-pressed="false">vision</button><span class="sep">/</span>
-      <button type="button" data-filter="health" aria-pressed="false">health</button>
+    <h2>All papers</h2>
+    <div class="controls">
+      <div class="tabs-scroll">
+        <sakuga-tabs id="topic-tabs" label="Filter papers by topic">
+          <option value="all">All</option>
+          <option value="safety">Safety</option>
+          <option value="steering">Steering</option>
+          <option value="reasoning">Reasoning</option>
+          <option value="vision">Vision</option>
+        </sakuga-tabs>
+      </div>
+      <div class="first">
+        <sakuga-toggle id="first-toggle" label="First-author papers only"></sakuga-toggle>
+        <span>First-author only</span>
+        <sakuga-tooltip class="what" text="Papers where I am the first or the sole author." label="What this shows"></sakuga-tooltip>
+      </div>
     </div>
 
     <h3 class="year">2026</h3>
     <ol class="bib">
       <li data-tags="safety steering">
-        <div class="abbr"><span class="badge alt">arXiv</span></div>
+        <div><span class="venue-chip">arXiv</span></div>
         <div>
           <div class="title">Stop Early, Spend Less: Hidden-State Probes as a Practical Recipe for Streaming Moderation of LLM Outputs</div>
-          <div class="author">Huizhen Shu, <em>Xuying Li</em>, Piao Xue</div>
-          <div class="periodical">Technical report, arXiv:2606.10487, 2026</div>
-          <div class="links"><a href="https://arxiv.org/abs/2606.10487">arXiv</a><a href="https://arxiv.org/pdf/2606.10487">PDF</a></div>
+          <div class="authors">Huizhen Shu, <b>Xuying Li</b>, Piao Xue</div>
+          <div class="where">Technical report, arXiv:2606.10487, 2026</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2606.10487">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2606.10487">PDF</a></div>
         </div>
       </li>
       <li data-tags="steering vision">
-        <div class="abbr"><span class="badge alt">arXiv</span></div>
+        <div><span class="venue-chip">arXiv</span></div>
         <div>
           <div class="title">Steering Vision-Language Models with Joint Sparse Autoencoders</div>
-          <div class="author">Huizhen Shu, <em>Xuying Li</em>, Hongxu Lin, Wenjie Sun, Hui Li</div>
-          <div class="periodical">arXiv:2606.25657, 2026</div>
-          <div class="links"><a href="https://arxiv.org/abs/2606.25657">arXiv</a><a href="https://arxiv.org/pdf/2606.25657">PDF</a></div>
+          <div class="authors">Huizhen Shu, <b>Xuying Li</b>, Hongxu Lin, Wenjie Sun, Hui Li</div>
+          <div class="where">arXiv:2606.25657, 2026</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2606.25657">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2606.25657">PDF</a></div>
         </div>
       </li>
       <li data-tags="safety">
-        <div class="abbr"><span class="badge alt">Patent</span></div>
+        <div><span class="venue-chip">Patent</span></div>
         <div>
           <div class="title">Devices, Systems, and Methods for Evaluating an Artificial Intelligence Model</div>
-          <div class="author"><em>Xuying Li</em> (co-inventor), with Zhuo Li, Yuji Kosuga and Yasuhiro Yoshida</div>
-          <div class="periodical">WO2026072881A1, HydroX AI, 2026</div>
-          <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:_FxGoFyzp5QC">Scholar</a></div>
+          <div class="authors"><b>Xuying Li</b> (co-inventor), with Zhuo Li, Yuji Kosuga and Yasuhiro Yoshida</div>
+          <div class="where">WO2026072881A1, HydroX AI, 2026</div>
+          <div class="acts"><a class="pill sm" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:_FxGoFyzp5QC">Scholar <span aria-hidden="true">&#8599;</span></a></div>
         </div>
       </li>
     </ol>
 
     <h3 class="year">2025</h3>
     <ol class="bib">
-      <li data-tags="reasoning steering">
-        <div class="abbr"><span class="badge">NeurIPS</span></div>
+      <li data-tags="reasoning steering" data-first>
+        <div><span class="venue-chip main">NeurIPS</span></div>
         <div>
           <div class="title">Controllable Mathematical Reasoning via Self-Optimizing Thought Vectors</div>
-          <div class="author"><em>Xuying Li</em></div>
-          <div class="periodical">NeurIPS 2025</div>
-          <div class="links"><a href="https://arxiv.org/abs/2510.22132">arXiv</a><a href="https://arxiv.org/pdf/2510.22132">PDF</a></div>
+          <div class="authors"><b>Xuying Li</b></div>
+          <div class="where">NeurIPS 2025</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2510.22132">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2510.22132">PDF</a></div>
         </div>
       </li>
       <li data-tags="safety steering">
-        <div class="abbr"><span class="badge">NeurIPS-W</span></div>
+        <div><span class="venue-chip main">NeurIPS-W</span></div>
         <div>
           <div class="title">LatentGuard: Controllable Latent Steering for Robust Refusal of Attacks and Reliable Response Generation</div>
-          <div class="author">Huizhen Shu, <em>Xuying Li</em>, Zhuo Li</div>
-          <div class="periodical">NeurIPS 2025 Workshop on Regulatable ML</div>
-          <div class="links"><a href="https://arxiv.org/abs/2509.19839">arXiv</a><a href="https://arxiv.org/pdf/2509.19839">PDF</a></div>
+          <div class="authors">Huizhen Shu, <b>Xuying Li</b>, Zhuo Li</div>
+          <div class="where">NeurIPS 2025 Workshop on Regulatable ML</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2509.19839">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2509.19839">PDF</a></div>
         </div>
       </li>
-      <li data-tags="vision">
-        <div class="abbr"><span class="badge">ICCV-W</span></div>
+      <li data-tags="vision" data-first>
+        <div><span class="venue-chip main">ICCV-W</span></div>
         <div>
           <div class="title">Making Something from (Almost) Nothing: Extreme Low-Resource Visual Learning with Diffusion Synthesis and Self-Supervised Distillation</div>
-          <div class="author"><em>Xuying Li</em></div>
-          <div class="periodical">ICCV 2025 Workshop on Curated Data for Efficient Learning</div>
-          <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:WF5omc3nYNoC">Scholar</a></div>
+          <div class="authors"><b>Xuying Li</b></div>
+          <div class="where">ICCV 2025 Workshop on Curated Data for Efficient Learning</div>
+          <div class="acts"><a class="pill sm" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:WF5omc3nYNoC">Scholar <span aria-hidden="true">&#8599;</span></a></div>
         </div>
       </li>
-      <li data-tags="safety">
-        <div class="abbr"><span class="badge">ICLR</span></div>
+      <li data-tags="safety" data-first>
+        <div><span class="venue-chip main">ICLR</span></div>
         <div>
           <div class="title">Optimizing Safe and Aligned Language Generation: A Multi-Objective GRPO Approach</div>
-          <div class="author"><em>Xuying Li</em>, Zhuo Li, Yuji Kosuga, Victor Bian</div>
-          <div class="periodical">ICLR 2025</div>
-          <div class="links"><a href="https://arxiv.org/abs/2503.21819">arXiv</a><a href="https://arxiv.org/pdf/2503.21819">PDF</a></div>
+          <div class="authors"><b>Xuying Li</b>, Zhuo Li, Yuji Kosuga, Victor Bian</div>
+          <div class="where">ICLR 2025</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2503.21819">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2503.21819">PDF</a></div>
         </div>
       </li>
       <li data-tags="safety">
-        <div class="abbr"><span class="badge alt">arXiv</span></div>
+        <div><span class="venue-chip">arXiv</span></div>
         <div>
           <div class="title">RECAP: Reproducing Copyrighted Data from LLMs Training with an Agentic Pipeline</div>
-          <div class="author">André V. Duarte, <em>Xuying Li</em>, Bin Zeng, Arlindo L. Oliveira, Lei Li, Zhuo Li</div>
-          <div class="periodical">arXiv:2510.25941, 2025</div>
-          <div class="links"><a href="https://arxiv.org/abs/2510.25941">arXiv</a><a href="https://arxiv.org/pdf/2510.25941">PDF</a></div>
+          <div class="authors">André V. Duarte, <b>Xuying Li</b>, Bin Zeng, Arlindo L. Oliveira, Lei Li, Zhuo Li</div>
+          <div class="where">arXiv:2510.25941, 2025</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2510.25941">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2510.25941">PDF</a></div>
         </div>
       </li>
       <li data-tags="safety">
-        <div class="abbr"><span class="badge alt">arXiv</span></div>
+        <div><span class="venue-chip">arXiv</span></div>
         <div>
           <div class="title">The Resurgence of GCG Adversarial Attacks on Large Language Models</div>
-          <div class="author">Yuting Tan, <em>Xuying Li</em>, Zhuo Li, Huizhen Shu, Peikang Hu</div>
-          <div class="periodical">arXiv:2509.00391, 2025</div>
-          <div class="links"><a href="https://arxiv.org/abs/2509.00391">arXiv</a><a href="https://arxiv.org/pdf/2509.00391">PDF</a></div>
+          <div class="authors">Yuting Tan, <b>Xuying Li</b>, Zhuo Li, Huizhen Shu, Peikang Hu</div>
+          <div class="where">arXiv:2509.00391, 2025</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2509.00391">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2509.00391">PDF</a></div>
         </div>
       </li>
       <li data-tags="safety steering">
-        <div class="abbr"><span class="badge alt">arXiv</span></div>
+        <div><span class="venue-chip">arXiv</span></div>
         <div>
           <div class="title">Layer-Wise Perturbations via Sparse Autoencoders for Adversarial Text Generation</div>
-          <div class="author">Huizhen Shu, <em>Xuying Li</em>, Qirui Wang, Yuji Kosuga, Mengqiu Tian, Zhuo Li</div>
-          <div class="periodical">arXiv:2508.10404, 2025</div>
-          <div class="links"><a href="https://arxiv.org/abs/2508.10404">arXiv</a><a href="https://arxiv.org/pdf/2508.10404">PDF</a></div>
+          <div class="authors">Huizhen Shu, <b>Xuying Li</b>, Qirui Wang, Yuji Kosuga, Mengqiu Tian, Zhuo Li</div>
+          <div class="where">arXiv:2508.10404, 2025</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2508.10404">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2508.10404">PDF</a></div>
         </div>
       </li>
-      <li data-tags="safety reasoning">
-        <div class="abbr"><span class="badge alt">arXiv</span></div>
+      <li data-tags="safety reasoning" data-first>
+        <div><span class="venue-chip">arXiv</span></div>
         <div>
           <div class="title">Output Length Effect on DeepSeek-R1's Safety in Forced Thinking</div>
-          <div class="author"><em>Xuying Li</em>, Zhuo Li, Yuji Kosuga, Victor Bian</div>
-          <div class="periodical">arXiv:2503.01923, 2025</div>
-          <div class="links"><a href="https://arxiv.org/abs/2503.01923">arXiv</a><a href="https://arxiv.org/pdf/2503.01923">PDF</a></div>
+          <div class="authors"><b>Xuying Li</b>, Zhuo Li, Yuji Kosuga, Victor Bian</div>
+          <div class="where">arXiv:2503.01923, 2025</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2503.01923">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2503.01923">PDF</a></div>
         </div>
       </li>
     </ol>
 
     <h3 class="year">2024</h3>
     <ol class="bib">
-      <li data-tags="safety">
-        <div class="abbr"><span class="badge alt">arXiv</span></div>
+      <li data-tags="safety" data-first>
+        <div><span class="venue-chip">arXiv</span></div>
         <div>
           <div class="title">Targeting the Core: A Simple and Effective Method to Attack RAG-based Agents via Direct LLM Manipulation</div>
-          <div class="author"><em>Xuying Li</em>, Zhuo Li, Yuji Kosuga, Yasuhiro Yoshida, Victor Bian</div>
-          <div class="periodical">arXiv:2412.04415, 2024</div>
-          <div class="links"><a href="https://arxiv.org/abs/2412.04415">arXiv</a><a href="https://arxiv.org/pdf/2412.04415">PDF</a></div>
+          <div class="authors"><b>Xuying Li</b>, Zhuo Li, Yuji Kosuga, Yasuhiro Yoshida, Victor Bian</div>
+          <div class="where">arXiv:2412.04415, 2024</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2412.04415">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2412.04415">PDF</a></div>
         </div>
       </li>
-      <li data-tags="safety steering">
-        <div class="abbr"><span class="badge alt">arXiv</span></div>
+      <li data-tags="safety steering" data-first>
+        <div><span class="venue-chip">arXiv</span></div>
         <div>
           <div class="title">Precision Knowledge Editing: Enhancing Safety in Large Language Models</div>
-          <div class="author"><em>Xuying Li</em>, Zhuo Li, Yuji Kosuga, Yasuhiro Yoshida, Victor Bian</div>
-          <div class="periodical">arXiv:2410.03772, 2024</div>
-          <div class="links"><a href="https://arxiv.org/abs/2410.03772">arXiv</a><a href="https://arxiv.org/pdf/2410.03772">PDF</a></div>
+          <div class="authors"><b>Xuying Li</b>, Zhuo Li, Yuji Kosuga, Yasuhiro Yoshida, Victor Bian</div>
+          <div class="where">arXiv:2410.03772, 2024</div>
+          <div class="acts"><a class="pill sm" href="https://arxiv.org/abs/2410.03772">arXiv <span aria-hidden="true">&#8599;</span></a><a class="pill sm" href="https://arxiv.org/pdf/2410.03772">PDF</a></div>
         </div>
       </li>
     </ol>
 
     <h3 class="year">2021</h3>
     <ol class="bib">
-      <li data-tags="health">
-        <div class="abbr"><span class="badge">CMJ</span></div>
+      <li data-tags="health" data-first>
+        <div><span class="venue-chip main">CMJ</span></div>
         <div>
           <div class="title">Artificial Intelligence-Powered Remote Monitoring of Patients with Chronic Obstructive Pulmonary Disease</div>
-          <div class="author"><em>Xuying Li</em>, H. P. Zhou, Z. J. Zhou, N. Du, E. H. Zhong, K. Zhai, N. Liu, L. Zhou</div>
-          <div class="periodical">Chinese Medical Journal 134(13), 1546–1548, 2021</div>
-          <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:d1gkVwhDpl0C">Scholar</a></div>
+          <div class="authors"><b>Xuying Li</b>, H. P. Zhou, Z. J. Zhou, N. Du, E. H. Zhong, K. Zhai, N. Liu, L. Zhou</div>
+          <div class="where">Chinese Medical Journal 134(13), 1546–1548, 2021</div>
+          <div class="acts"><a class="pill sm" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:d1gkVwhDpl0C">Scholar <span aria-hidden="true">&#8599;</span></a></div>
         </div>
       </li>
     </ol>
+    <p class="empty" hidden>No papers match this filter.</p>
   </section>
 
   <section id="experience">
-    <h2>experience</h2>
+    <h2>Experience</h2>
     <div class="timeline">
       <div class="stop">
-        <div class="org"><span class="mono">IC</span>Imperial College London</div>
+        <div class="org"><span class="logos"><span class="logo">IC</span></span>Imperial College London</div>
         <div class="when">2012 – 2017</div>
         <ul><li>MEng, Electrical and Electronic Engineering</li></ul>
       </div>
       <div class="stop">
-        <div class="org"><span class="mono">S·D</span>Stanford · DawnLight</div>
+        <div class="org"><span class="logos"><span class="logo"><img src="assets/stanford.svg" alt="Stanford"></span><span class="logo">D</span></span>Stanford · DawnLight</div>
         <div class="when">2019 – 2021</div>
         <ul>
           <li>Graduate studies in Computer Science at Stanford</li>
-          <li>Research scientist at DawnLight: non-contact physiological monitoring from multimodal sensors; first-author paper in <a href="#publications" data-goto="health">Chinese Medical Journal</a></li>
+          <li>Research scientist at DawnLight: non-contact physiological monitoring from multimodal sensors; first-author paper in <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:d1gkVwhDpl0C">Chinese Medical Journal</a></li>
         </ul>
       </div>
       <div class="stop">
-        <div class="org"><span class="mono">A·M</span>Ant Group · Moqi</div>
+        <div class="org"><span class="logos"><span class="logo">A</span><span class="logo">M</span></span>Ant Group · Moqi</div>
         <div class="when">2021 – 2024</div>
         <ul>
           <li>Senior algorithm engineer at Ant Group: predictive models for financial settlement</li>
@@ -576,7 +563,7 @@ footer a { color: #fff; }
         </ul>
       </div>
       <div class="stop">
-        <div class="org"><span class="mono">H</span>HydroX AI</div>
+        <div class="org"><span class="logos"><span class="logo">H</span></span>HydroX AI</div>
         <div class="when">2024 – 2025</div>
         <ul>
           <li>Senior AI engineer: led automated <a href="#publications" data-goto="safety">red-teaming</a> and runtime-guardrail research for LLMs, RAG, agents and multimodal models</li>
@@ -585,64 +572,97 @@ footer a { color: #fff; }
         </ul>
       </div>
       <div class="stop">
-        <div class="org"><span class="mono">HK</span>HKUST (GZ) · Stanford</div>
-        <div class="when">2026 –</div>
+        <div class="org"><span class="logos"><span class="logo">HK</span><span class="logo"><img src="assets/stanford.svg" alt="Stanford"></span></span>HKUST · Stanford</div>
+        <div class="when">2026 – now</div>
         <ul>
-          <li>Ph.D. in Artificial Intelligence, advised by Prof. Lionel M. Ni and Prof. Kaishun Wu</li>
+          <li>Ph.D. in Artificial Intelligence at HKUST, advised by Prof. Lionel M. Ni and Prof. Kaishun Wu</li>
           <li>Visiting researcher at Stanford: action-conditioned world models for laboratory and robotic video</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <div class="social">
+  <div class="social" id="contact">
     <div class="row">
+      <a href="mailto:xuyingli.kepler@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2 7.6 5.6L19.6 7H4.4zM20 8.6l-8 5.9-8-5.9V17h16V8.6z"/></svg></a>
       <a href="https://scholar.google.com/citations?user=OIngUZ8AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 2 1 9.2l3.2 2.1A6.9 6.9 0 0 1 12 8a6.9 6.9 0 0 1 7.8 3.3L23 9.2 12 2zm0 7.4a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z"/></svg></a>
       <a href="https://github.com/xl631212" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
       <a href="https://www.linkedin.com/in/xuying-li-a40a23127/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.9v1.3c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.6 2 3.6 4.6V19z"/></svg></a>
       <a href="https://huggingface.co/xuyingliKepler" aria-label="Hugging Face" title="Hugging Face"><svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zM8.3 8.2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm7.4 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM12 18.6c-2.8 0-5-1.8-5.6-4.2h11.2c-.6 2.4-2.8 4.2-5.6 4.2z"/></svg></a>
     </div>
-    <p>Find me on Google Scholar, GitHub, LinkedIn and Hugging Face.</p>
+    <p>The best way to reach me is email: <a href="mailto:xuyingli.kepler@gmail.com">xuyingli.kepler@gmail.com</a></p>
   </div>
+
+  <p class="note">© 2026 Xuying Li. Last updated December 2026. Buttons, tabs, toggle, tooltip and toast are from <a href="https://github.com/finktheartist/sakuga-vfx">Sakuga VFX</a> by Justin Finkelman (MIT license).</p>
 </main>
 
-<footer>© 2026 Xuying Li. Last updated December 2026. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.</footer>
+<div class="toast-dock"><sakuga-toast id="toast" duration="2.4"></sakuga-toast></div>
 
+<script defer src="vendor/sakuga/button.js"></script>
+<script defer src="vendor/sakuga/tabs.js"></script>
+<script defer src="vendor/sakuga/tooltip.js"></script>
+<script defer src="vendor/sakuga/toast.js"></script>
+<script defer src="vendor/sakuga/toggle.js"></script>
 <script>
-(function () {
-  // theme toggle
-  var root = document.documentElement;
-  document.querySelector('.theme-toggle').addEventListener('click', function () {
-    var dark = root.getAttribute('data-theme') === 'dark' ||
-      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    var next = dark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+document.addEventListener('DOMContentLoaded', function () {
+  var EMAIL = 'xuyingli.kepler@gmail.com';
+  var SCHOLAR = 'https://scholar.google.com/citations?user=OIngUZ8AAAAJ&hl=en';
+  var toast = document.getElementById('toast');
+  var emailBtn = document.getElementById('email-btn');
+  var scholarBtn = document.getElementById('scholar-btn');
+
+  // Email me: copy the address, say so, and land the check
+  emailBtn.addEventListener('click', function () {
+    var copied = navigator.clipboard && window.isSecureContext
+      ? navigator.clipboard.writeText(EMAIL) : Promise.reject();
+    copied.then(function () {
+      if (toast.show) toast.show('Email copied!');
+      setTimeout(function () { if (emailBtn.done) emailBtn.done(); }, 500);
+    }, function () { location.href = 'mailto:' + EMAIL; });
+  });
+  // Google Scholar: let the press play, then go
+  scholarBtn.addEventListener('click', function () {
+    setTimeout(function () { location.href = SCHOLAR; }, 420);
   });
 
-  // publication filters
-  var buttons = document.querySelectorAll('.filters button');
+  // paper filters: topic tabs and the first-author toggle
+  var tabs = document.getElementById('topic-tabs');
+  var toggle = document.getElementById('first-toggle');
+  var TOPICS = ['all', 'safety', 'steering', 'reasoning', 'vision'];
+  var state = { topic: 'all', first: false };
   var items = document.querySelectorAll('ol.bib li');
   var years = document.querySelectorAll('h3.year');
-  function apply(tag) {
+  var empty = document.querySelector('.empty');
+  function apply() {
+    var shown = 0;
     items.forEach(function (li) {
-      li.hidden = !(tag === 'all' || li.dataset.tags.split(' ').indexOf(tag) !== -1);
+      var okTopic = state.topic === 'all' || li.dataset.tags.split(' ').indexOf(state.topic) !== -1;
+      var okFirst = !state.first || li.hasAttribute('data-first');
+      li.hidden = !(okTopic && okFirst);
+      if (!li.hidden) shown++;
     });
     years.forEach(function (y) {
       var list = y.nextElementSibling;
       var any = list.querySelector('li:not([hidden])');
       y.hidden = !any; list.hidden = !any;
     });
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === tag)); });
+    empty.hidden = shown > 0;
   }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
+  tabs.addEventListener('change', function (e) { state.topic = (e.detail && e.detail.value) || tabs.value || 'all'; apply(); });
+  toggle.addEventListener('change', function () { state.first = !!toggle.checked; apply(); });
   document.querySelectorAll('[data-goto]').forEach(function (a) {
-    a.addEventListener('click', function () { apply(a.dataset.goto); });
+    a.addEventListener('click', function () {
+      var t = a.dataset.goto;
+      state.topic = t;
+      var i = TOPICS.indexOf(t);
+      if (i >= 0) tabs.selected = i;          // moves the tab without the landing effects
+      if (state.first) { state.first = false; toggle.checked = false; }
+      apply();
+    });
   });
 
-  // highlight the nav link of the section in view
-  var links = document.querySelectorAll('nav a.nav-link');
-  // section id -> nav target
+  // nav: mark the section in view
+  var links = document.querySelectorAll('.tabs-nav a');
   var sections = [['top', 'top'], ['news', 'news'], ['themes', 'news'], ['selected', 'publications'],
                   ['publications', 'publications'], ['experience', 'experience']];
   function onScroll() {
@@ -655,7 +675,7 @@ footer a { color: #fff; }
     links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + current); });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-})();
+});
 </script>
 </body>
 </html>
