@@ -155,7 +155,9 @@ ol.bib li[hidden], h3.year[hidden], ol.bib[hidden], .empty[hidden] { display: no
 .logos { display: flex; flex: none; }
 .logo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; display: grid; place-items: center; font: var(--display); font-size: 13px; }
 .logo + .logo { margin-left: -5px; }
-.logo img { height: 24px; width: auto; }
+.logo img { display: block; max-width: 26px; max-height: 26px; width: auto; height: auto; }
+.logo.fill img { max-width: 32px; max-height: 32px; border-radius: 50%; }
+.logo.sm img { max-width: 20px; max-height: 20px; }
 .when { color: var(--mute); margin: 8px 0 8px; font-size: 13.5px; font-weight: 700; }
 .stop ul { margin: 0; padding: 0; list-style: none; }
 .stop li { position: relative; padding-left: 15px; margin-bottom: 8px; font-size: 14.5px; line-height: 1.5; }
@@ -541,12 +543,12 @@ sakuga-toggle:not(:defined) { display: inline-block; width: 108px; height: 54px;
     <h2>Experience</h2>
     <div class="timeline">
       <div class="stop">
-        <div class="org"><span class="logos"><span class="logo">IC</span></span>Imperial College London</div>
+        <div class="org"><span class="logos"><span class="logo"><img src="assets/logos/imperial.png" alt="Imperial College London"></span></span>Imperial College London</div>
         <div class="when">2012 – 2017</div>
         <ul><li>MEng, Electrical and Electronic Engineering</li></ul>
       </div>
       <div class="stop">
-        <div class="org"><span class="logos"><span class="logo"><img src="assets/stanford.svg" alt="Stanford"></span><span class="logo">D</span></span>Stanford · DawnLight</div>
+        <div class="org"><span class="logos"><span class="logo"><img src="assets/logos/stanford.svg" alt="Stanford University"></span><span class="logo fill"><img src="assets/logos/dawnlight.png" alt="DawnLight"></span></span>Stanford · DawnLight</div>
         <div class="when">2019 – 2021</div>
         <ul>
           <li>Graduate studies in Computer Science at Stanford</li>
@@ -554,7 +556,7 @@ sakuga-toggle:not(:defined) { display: inline-block; width: 108px; height: 54px;
         </ul>
       </div>
       <div class="stop">
-        <div class="org"><span class="logos"><span class="logo">A</span><span class="logo">M</span></span>Ant Group · Moqi</div>
+        <div class="org"><span class="logos"><span class="logo"><img src="assets/logos/ant.png" alt="Ant Group"></span><span class="logo sm"><img src="assets/logos/moqi.png" alt="Moqi"></span></span>Ant Group · Moqi</div>
         <div class="when">2021 – 2024</div>
         <ul>
           <li>Senior algorithm engineer at Ant Group: predictive models for financial settlement</li>
@@ -563,7 +565,7 @@ sakuga-toggle:not(:defined) { display: inline-block; width: 108px; height: 54px;
         </ul>
       </div>
       <div class="stop">
-        <div class="org"><span class="logos"><span class="logo">H</span></span>HydroX AI</div>
+        <div class="org"><span class="logos"><span class="logo fill"><img src="assets/logos/hydrox.png" alt="HydroX AI"></span></span>HydroX AI</div>
         <div class="when">2024 – 2025</div>
         <ul>
           <li>Senior AI engineer: led automated <a href="#publications" data-goto="safety">red-teaming</a> and runtime-guardrail research for LLMs, RAG, agents and multimodal models</li>
@@ -572,7 +574,7 @@ sakuga-toggle:not(:defined) { display: inline-block; width: 108px; height: 54px;
         </ul>
       </div>
       <div class="stop">
-        <div class="org"><span class="logos"><span class="logo">HK</span><span class="logo"><img src="assets/stanford.svg" alt="Stanford"></span></span>HKUST · Stanford</div>
+        <div class="org"><span class="logos"><span class="logo"><img src="assets/logos/hkust.svg" alt="HKUST"></span><span class="logo"><img src="assets/logos/stanford.svg" alt="Stanford University"></span></span>HKUST · Stanford</div>
         <div class="when">2026 – now</div>
         <ul>
           <li>Ph.D. in Artificial Intelligence at HKUST, advised by Prof. Lionel M. Ni and Prof. Kaishun Wu</li>
