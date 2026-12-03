@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xuying Li</title>
+<meta name="description" content="Xuying Li: Ph.D. student at HKUST (Guangzhou) and visiting researcher at Stanford University, working on LLM safety, model steering and world models.">
+<meta property="og:title" content="Xuying Li">
+<meta property="og:description" content="LLM safety, model steering and world models.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4e79'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='white' text-anchor='middle'%3EXL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1d2125;
+  --muted: #5d656e;
+  --faint: #8a9199;
+  --line: #e4e1da;
+  --accent: #1f4e79;
+  --accent-soft: #e6eef6;
+  --chip: #f1efe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171a;
+    --surface: #1b1f23;
+    --text: #e6e8ea;
+    --muted: #a3abb3;
+    --faint: #7d858d;
+    --line: #2c3237;
+    --accent: #8cb8e6;
+    --accent-soft: #1d2d3d;
+    --chip: #23282d;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171a;
+  --surface: #1b1f23;
+  --text: #e6e8ea;
+  --muted: #a3abb3;
+  --faint: #7d858d;
+  --line: #2c3237;
+  --accent: #8cb8e6;
+  --accent-soft: #1d2d3d;
+  --chip: #23282d;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+.sans { font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+nav {
+  position: sticky; top: 0; z-index: 5;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+nav .brand { font-weight: 600; color: var(--text); font-family: Inter, sans-serif; font-size: 15px; }
+nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-family: Inter, sans-serif; font-size: 14px; }
+nav ul a { color: var(--muted); }
+nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+header.hero { padding: 64px 0 28px; }
+.hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 10px; font-weight: 600; letter-spacing: -0.01em; }
+.hero .role { font-family: Inter, sans-serif; color: var(--muted); font-size: 16px; margin: 0 0 22px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.links a {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: Inter, sans-serif; font-size: 14px; font-weight: 500;
+  padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+}
+.links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.links svg { width: 15px; height: 15px; fill: currentColor; }
+
+section { padding: 34px 0 10px; border-top: 1px solid var(--line); margin-top: 26px; scroll-margin-top: 60px; }
+section h2 {
+  font-family: Inter, sans-serif; font-size: 13px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint);
+  margin: 0 0 18px;
+}
+p { margin: 0 0 14px; }
+
+.interests { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
+.interest { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.interest h3 { font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; margin: 0 0 4px; color: var(--accent); }
+.interest p { font-size: 15px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.filters button {
+  font: 500 13px Inter, sans-serif; color: var(--muted);
+  background: var(--chip); border: 1px solid transparent; border-radius: 999px;
+  padding: 5px 12px; cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.year { font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: var(--faint); margin: 22px 0 8px; }
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pub { padding: 10px 0 12px; }
+.pub[hidden] { display: none; }
+.pub-title { font-weight: 600; line-height: 1.4; }
+.pub-title a { color: var(--text); }
+.pub-title a:hover { color: var(--accent); }
+.pub-authors { color: var(--muted); font-size: 15.5px; line-height: 1.5; margin-top: 2px; }
+.pub-authors b { color: var(--text); font-weight: 600; }
+.pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px; font-family: Inter, sans-serif; font-size: 13px; }
+.venue { color: var(--text); font-style: normal; }
+.venue.conf { background: var(--accent-soft); color: var(--accent); padding: 1px 8px; border-radius: 5px; font-weight: 500; }
+.pub-meta a { border: 1px solid var(--line); border-radius: 5px; padding: 0 7px; color: var(--muted); }
+.pub-meta a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 10px 0; }
+.timeline .org { font-weight: 600; }
+.timeline .when { font-family: Inter, sans-serif; font-size: 13.5px; color: var(--faint); white-space: nowrap; padding-top: 3px; }
+.timeline .what { grid-column: 1 / -1; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 22px 0 40px; font-family: Inter, sans-serif; font-size: 13px; color: var(--faint); }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  nav ul { gap: 14px; }
+  nav .brand { display: none; }
+  header.hero { padding: 40px 0 18px; }
+  .hero h1 { font-size: 34px; }
+  .timeline li { grid-template-columns: 1fr; }
+  .timeline .when { padding-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Xuying Li</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <h1>Xuying Li</h1>
+    <p class="role">Ph.D. student, HKUST (Guangzhou) &nbsp;·&nbsp; Visiting Researcher, Stanford University</p>
+    <ul class="links">
+      <li><a href="https://scholar.google.com/citations?user=OIngUZ8AAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2V16c0 2.2 3 4 6.8 4s6.8-1.8 6.8-4v-3.8L12 16l-6.8-3.8z"/></svg>Google Scholar</a></li>
+      <li><a href="https://github.com/xl631212"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/xuying-li-a40a23127/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.9v1.3c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.6 2 3.6 4.6V19z"/></svg>LinkedIn</a></li>
+      <li><a href="https://huggingface.co/xuyingliKepler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3.5 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 18c-2.6 0-4.6-1.6-5.2-3.8h10.4C16.6 16.4 14.6 18 12 18z"/></svg>Hugging Face</a></li>
+    </ul>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I am a Ph.D. student at The Hong Kong University of Science and Technology (Guangzhou), advised by Prof. Lionel M. Ni and Prof. Kaishun Wu, and a visiting researcher at Stanford University.</p>
+    <p>My research asks whether large models behave the way we need them to, and how to correct them when they do not. For language models, I work on safety: red-teaming, runtime guardrails, and steering models through their internal representations. For vision, I study world models: whether video generators reproduce how often physical outcomes happen, and how action-conditioned predictive models can support planning.</p>
+    <p>Before my Ph.D., I spent six years in industry as a research scientist and engineer, most recently leading automated red-teaming and runtime-guardrail research at HydroX AI.</p>
+    <div class="interests">
+      <div class="interest"><h3>LLM safety</h3><p>Red-teaming, jailbreak attacks and defenses, safety alignment.</p></div>
+      <div class="interest"><h3>Representation steering</h3><p>Probes, sparse autoencoders, knowledge editing and latent control.</p></div>
+      <div class="interest"><h3>World models</h3><p>Calibration of video world models and action-conditioned prediction.</p></div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="filters sans" role="group" aria-label="Filter publications by topic">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="safety" aria-pressed="false">Safety</button>
+      <button type="button" data-filter="steering" aria-pressed="false">Steering &amp; interpretability</button>
+      <button type="button" data-filter="reasoning" aria-pressed="false">Reasoning</button>
+      <button type="button" data-filter="vision" aria-pressed="false">Vision</button>
+      <button type="button" data-filter="health" aria-pressed="false">Health</button>
+    </div>
+
+    <div class="year" data-year="2026">2026</div>
+    <ul class="pubs">
+      <li class="pub" data-tags="safety steering">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2606.10487">Stop Early, Spend Less: Hidden-State Probes as a Practical Recipe for Streaming Moderation of LLM Outputs</a></div>
+        <div class="pub-authors">Huizhen Shu, <b>Xuying Li</b>, Piao Xue</div>
+        <div class="pub-meta"><span class="venue">Technical report, arXiv:2606.10487</span><a href="https://arxiv.org/pdf/2606.10487">PDF</a></div>
+      </li>
+      <li class="pub" data-tags="steering vision">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2606.25657">Steering Vision-Language Models with Joint Sparse Autoencoders</a></div>
+        <div class="pub-authors">Huizhen Shu, <b>Xuying Li</b>, Hongxu Lin, Wenjie Sun, Hui Li</div>
+        <div class="pub-meta"><span class="venue">arXiv:2606.25657</span><a href="https://arxiv.org/pdf/2606.25657">PDF</a></div>
+      </li>
+      <li class="pub" data-tags="safety">
+        <div class="pub-title"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:_FxGoFyzp5QC">Devices, Systems, and Methods for Evaluating an Artificial Intelligence Model</a></div>
+        <div class="pub-authors"><b>Xuying Li</b> (co-inventor), with Zhuo Li, Yuji Kosuga and Yasuhiro Yoshida</div>
+        <div class="pub-meta"><span class="venue">Patent WO2026072881A1, HydroX AI</span></div>
+      </li>
+    </ul>
+
+    <div class="year" data-year="2025">2025</div>
+    <ul class="pubs">
+      <li class="pub" data-tags="reasoning steering">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2510.22132">Controllable Mathematical Reasoning via Self-Optimizing Thought Vectors</a></div>
+        <div class="pub-authors"><b>Xuying Li</b></div>
+        <div class="pub-meta"><span class="venue conf">NeurIPS 2025</span><a href="https://arxiv.org/pdf/2510.22132">PDF</a></div>
+      </li>
+      <li class="pub" data-tags="safety steering">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2509.19839">LatentGuard: Controllable Latent Steering for Robust Refusal of Attacks and Reliable Response Generation</a></div>
+        <div class="pub-authors">Huizhen Shu, <b>Xuying Li</b>, Zhuo Li</div>
+        <div class="pub-meta"><span class="venue conf">NeurIPS 2025 Workshop on Regulatable ML</span><a href="https://arxiv.org/pdf/2509.19839">PDF</a></div>
+      </li>
+      <li class="pub" data-tags="vision">
+        <div class="pub-title"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:WF5omc3nYNoC">Making Something from (Almost) Nothing: Extreme Low-Resource Visual Learning with Diffusion Synthesis and Self-Supervised Distillation</a></div>
+        <div class="pub-authors"><b>Xuying Li</b></div>
+        <div class="pub-meta"><span class="venue conf">ICCV 2025 Workshop on Curated Data for Efficient Learning</span></div>
+      </li>
+      <li class="pub" data-tags="safety">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2503.21819">Optimizing Safe and Aligned Language Generation: A Multi-Objective GRPO Approach</a></div>
+        <div class="pub-authors"><b>Xuying Li</b>, Zhuo Li, Yuji Kosuga, Victor Bian</div>
+        <div class="pub-meta"><span class="venue conf">ICLR 2025</span><a href="https://arxiv.org/pdf/2503.21819">PDF</a></div>
+      </li>
+      <li class="pub" data-tags="safety">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2510.25941">RECAP: Reproducing Copyrighted Data from LLMs Training with an Agentic Pipeline</a></div>
+        <div class="pub-authors">André V. Duarte, <b>Xuying Li</b>, Bin Zeng, Arlindo L. Oliveira, Lei Li, Zhuo Li</div>
+        <div class="pub-meta"><span class="venue">arXiv:2510.25941</span><a href="https://arxiv.org/pdf/2510.25941">PDF</a></div>
+      </li>
+      <li class="pub" data-tags="safety">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2509.00391">The Resurgence of GCG Adversarial Attacks on Large Language Models</a></div>
+        <div class="pub-authors">Yuting Tan, <b>Xuying Li</b>, Zhuo Li, Huizhen Shu, Peikang Hu</div>
+        <div class="pub-meta"><span class="venue">arXiv:2509.00391</span><a href="https://arxiv.org/pdf/2509.00391">PDF</a></div>
+      </li>
+      <li class="pub" data-tags="safety steering">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2508.10404">Layer-Wise Perturbations via Sparse Autoencoders for Adversarial Text Generation</a></div>
+        <div class="pub-authors">Huizhen Shu, <b>Xuying Li</b>, Qirui Wang, Yuji Kosuga, Mengqiu Tian, Zhuo Li</div>
+        <div class="pub-meta"><span class="venue">arXiv:2508.10404</span><a href="https://arxiv.org/pdf/2508.10404">PDF</a></div>
+      </li>
+      <li class="pub" data-tags="safety reasoning">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2503.01923">Output Length Effect on DeepSeek-R1's Safety in Forced Thinking</a></div>
+        <div class="pub-authors"><b>Xuying Li</b>, Zhuo Li, Yuji Kosuga, Victor Bian</div>
+        <div class="pub-meta"><span class="venue">arXiv:2503.01923</span><a href="https://arxiv.org/pdf/2503.01923">PDF</a></div>
+      </li>
+    </ul>
+
+    <div class="year" data-year="2024">2024</div>
+    <ul class="pubs">
+      <li class="pub" data-tags="safety">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2412.04415">Targeting the Core: A Simple and Effective Method to Attack RAG-based Agents via Direct LLM Manipulation</a></div>
+        <div class="pub-authors"><b>Xuying Li</b>, Zhuo Li, Yuji Kosuga, Yasuhiro Yoshida, Victor Bian</div>
+        <div class="pub-meta"><span class="venue">arXiv:2412.04415</span><a href="https://arxiv.org/pdf/2412.04415">PDF</a></div>
+      </li>
+      <li class="pub" data-tags="safety steering">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2410.03772">Precision Knowledge Editing: Enhancing Safety in Large Language Models</a></div>
+        <div class="pub-authors"><b>Xuying Li</b>, Zhuo Li, Yuji Kosuga, Yasuhiro Yoshida, Victor Bian</div>
+        <div class="pub-meta"><span class="venue">arXiv:2410.03772</span><a href="https://arxiv.org/pdf/2410.03772">PDF</a></div>
+      </li>
+    </ul>
+
+    <div class="year" data-year="2021">2021</div>
+    <ul class="pubs">
+      <li class="pub" data-tags="health">
+        <div class="pub-title"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=OIngUZ8AAAAJ&amp;citation_for_view=OIngUZ8AAAAJ:d1gkVwhDpl0C">Artificial Intelligence-Powered Remote Monitoring of Patients with Chronic Obstructive Pulmonary Disease</a></div>
+        <div class="pub-authors"><b>Xuying Li</b>, H. P. Zhou, Z. J. Zhou, N. Du, E. H. Zhong, K. Zhai, N. Liu, L. Zhou</div>
+        <div class="pub-meta"><span class="venue conf">Chinese Medical Journal 134(13), 1546–1548</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="timeline">
+      <li><span class="org">Stanford University</span><span class="when">Jan 2026 – present</span>
+        <span class="what">Visiting Researcher, predictive learning and world models. Action-conditioned JEPA-style models for laboratory and robotic video.</span></li>
+      <li><span class="org">HydroX AI</span><span class="when">Mar 2024 – Sep 2025</span>
+        <span class="what">Senior AI Engineer, foundation model safety and agent systems. Led automated red-teaming and runtime-guardrail research for LLMs, RAG, multi-agent and multimodal systems; hidden-state probes and latent steering integrated with SGLang and vLLM.</span></li>
+      <li><span class="org">AI news podcast platform</span><span class="when">Oct 2023 – Mar 2024</span>
+        <span class="what">Founder and lead developer of an AI-powered content curation product.</span></li>
+      <li><span class="org">Moqi</span><span class="when">May 2022 – Oct 2023</span>
+        <span class="what">Senior Algorithm Engineer. LLM fine-tuning and multimodal learning pipelines; few-shot adaptation of CLIP and vision-language models.</span></li>
+      <li><span class="org">Ant Group</span><span class="when">Jun 2021 – May 2022</span>
+        <span class="what">Senior Algorithm Engineer. Large-scale predictive models for financial settlement processing.</span></li>
+      <li><span class="org">DawnLight Technology</span><span class="when">Jun 2019 – Jun 2021</span>
+        <span class="what">Research Scientist, multimodal sensing and healthcare AI. Non-contact physiological monitoring from multimodal sensor streams.</span></li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li><span class="org">The Hong Kong University of Science and Technology (Guangzhou)</span><span class="when">2026 – present</span>
+        <span class="what">Ph.D. student. Advisors: Prof. Lionel M. Ni and Prof. Kaishun Wu.</span></li>
+      <li><span class="org">Stanford University</span><span class="when">2019 – 2021</span>
+        <span class="what">Graduate studies in Computer Science.</span></li>
+      <li><span class="org">Imperial College London</span><span class="when">2012 – 2017</span>
+        <span class="what">MEng, Electrical and Electronic Engineering.</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Last updated December 2026 &nbsp;·&nbsp; Full list on <a href="https://scholar.google.com/citations?user=OIngUZ8AAAAJ&amp;hl=en">Google Scholar</a></div>
+</footer>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filters button');
+  var pubs = document.querySelectorAll('.pub');
+  var years = document.querySelectorAll('.year');
+  function apply(tag) {
+    pubs.forEach(function (p) {
+      p.hidden = !(tag === 'all' || p.dataset.tags.split(' ').indexOf(tag) !== -1);
+    });
+    years.forEach(function (y) {
+      var list = y.nextElementSibling;
+      var any = list && list.querySelector('.pub:not([hidden])');
+      y.hidden = !any;
+      if (list) list.hidden = !any;
+    });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === tag)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
+})();
+</script>
+</body>
+</html>
